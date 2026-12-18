@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyro · My Spanish challenge with Dragi</title>
+<meta name="description" content="Follow Kyro’s year of Spanish practice, download Dragi and build your own learning plan.">
+<meta name="theme-color" content="#261349">
+<link rel="icon" href="../assets/app-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:radial-gradient(ellipse at 87% 2%,#984663 0,transparent 41%),linear-gradient(155deg,#452083,#241343 62%,#341d5b);min-height:100vh}
+main{width:min(100% - 36px,510px);margin:auto;padding:26px 0}
+header,.identity,.row,.cta,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:26px}header b{font-size:21px;letter-spacing:-1px}
+header span,.over{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.75px;color:#ffddac}
+.identity{position:relative;align-items:flex-start;gap:16px}
+.portrait{width:26%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:48% 48% 18px 18px;border:2px solid #ffdeb285;transform:rotate(3deg)}
+h1{font-size:clamp(29px,7vw,42px);line-height:1.07;text-wrap:balance;margin:8px 0 0}
+#bio{color:#f3e7ff;line-height:1.52;font-size:15px;margin:16px 0 20px}
+.card{background:#fffbf3;border-radius:23px;padding:18px;color:#291745;box-shadow:0 12px 40px #19083125}
+.row{font-size:13px;font-weight:750}.row a{color:#6931b6}
+#metrics{display:flex;justify-content:space-between;margin:16px 0;gap:6px}
+#metrics b{display:block;letter-spacing:-.045em;font-size:clamp(19px,5.1vw,27px);line-height:1.25}
+small{font-size:11px;color:#675777}
+#route,#grid{display:flex;gap:4px}
+#route span{flex:1;background:#e8e1ef;text-align:center;border-radius:6px;font-size:11px;padding:5px 0;font-weight:800}
+#route .past{background:#d9c3ff}
+#route .current{color:white;background:#6830bb}
+#grid{gap:3px;margin:7px 0}
+#grid i{flex:1;aspect-ratio:1;border:1px solid #dbcfdf;border-radius:3px}
+#grid .yes{background:#7b47c9;border-color:#7b47c9}
+#grid i:nth-child(7n+1):not(:first-child){margin-left:4px}
+#days,#lesson{margin-top:13px}
+#lesson{font-size:12px;font-weight:700}
+progress{display:block;width:100%;height:8px;accent-color:#7532c5;margin-top:6px}
+#stamp{display:block;margin-top:12px}
+.cta{background:#ffcc83;color:#29153b;border-radius:16px;padding:17px 19px;font-weight:800;letter-spacing:-.025em;font-size:17px;box-shadow:0 3px #cc8e54}
+.cta span{font-size:21px}
+#plan,#download{margin-top:20px;text-align:center}
+#plan p,#download h2{font-size:14px;line-height:1.4;margin:0 0 10px;font-weight:650}
+.store-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.store-button{gap:9px;min-height:62px;padding:10px 12px;justify-content:center}
+.store-arrow{display:none}.store-name{font-size:clamp(14px,4.2vw,19px)}.store-caption{font-size:10px}
+.store-icon{width:24px;height:26px}.store-copy{flex:initial}
+.download-note{font-size:14px}
+nav{justify-content:center;margin-top:25px;flex-wrap:wrap;font-size:13px;gap:16px}
+nav a{padding:9px 0}
+.site-footer{max-width:510px;font-size:12px;display:flex}
+[hidden]{display:none!important}
+@media(max-width:355px){.store-button{padding:8px;gap:5px}.store-icon{width:18px}.card{padding:13px}.row{font-size:11px}}
+</style>
+<script src="../app.js?v=kyro1" defer></script>
+<script src="../analytics.js?v=kyro1" defer></script>
+<script src="../tiktok-pixel.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4.5 4.5 0 1 1-4-4.5M14 3c1 4 3 5 6 5" stroke-width="2.3"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 28"><path d="M19.7 14.6c0-3.2 2.6-4.8 2.7-4.9-1.5-2.2-3.8-2.5-4.6-2.5-2-.2-3.9 1.2-4.9 1.2-1 0-2.6-1.2-4.3-1.1-2.2 0-4.2 1.3-5.3 3.2-2.3 3.9-.6 9.7 1.6 12.9 1.1 1.5 2.3 3.2 4 3.1 1.6-.1 2.3-1 4.3-1s2.6 1 4.4 1c1.8 0 2.9-1.5 3.9-3.1 1.2-1.8 1.7-3.5 1.8-3.6-.1-.1-3.6-1.4-3.6-5.2ZM16.4 5.1c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.9.9-3.8 2-.8.9-1.5 2.5-1.3 3.9 1.4.1 2.9-.7 3.8-1.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 32 36"><path d="M2 1.5 20 18 2 34.5Z" fill="#25c9e8"/><path d="m2 1.5 22 12.8-4 3.7Z" fill="#38d27c"/><path d="m20 18 4 3.7L2 34.5Z" fill="#fa5264"/><path d="m24 14.3 5 2.9c.6.4.6 1.2 0 1.6l-5 2.9-4-3.7Z" fill="#ffcf50"/></symbol>
+  </svg>
+<main>
+<header><b>DRAGI<span>.</span></b><span>Founder challenge</span></header>
+<div class="identity"><div><div class="over" id="handle">@kyroinspanish</div>
+<h1>Can I reach B2 in Spanish in a year?</h1></div>
+<img class="portrait" src="https://progress.dragi.app/assets/founder.jpg" width="116" alt="Kyrylo, co-founder of Dragi"></div>
+<p id="bio">I’m Kyro. I’m learning Spanish with Dragi, the app my team and I are building. Join me with a goal of your own.</p>
+<section class="card" aria-label="My Spanish progress">
+<div class="row"><strong>My Spanish journey</strong><a id="progress-link" href="https://progress.dragi.app/en/#dh-progress">Full progress ↗</a></div>
+<div id="stats" hidden>
+<div id="metrics"></div>
+<div id="route" aria-label="Course modules from A1.1 to B2.2"></div>
+<div id="lesson" hidden></div>
+<div id="days" hidden><div class="row">Last 28 days <small>Vienna time</small></div><div id="grid"></div><small>Purple = practice logged · Outline = unconfirmed</small></div>
+<small id="stamp"></small>
+</div></section>
+<div id="actions">
+<section id="plan"><p>Choose your language, your goal and your pace.</p>
+<a class="cta" id="plan-link" href="https://progress.dragi.app/en/converter/">Build my free learning plan <span>↗</span></a></section>
+<section id="download"><h2>Practice with me in Dragi</h2>
+          <div class="store-links">
+            <div class="store-reveal"><a class="store-button" id="app-store" href="https://apps.apple.com/us/app/dragi-language-learning/id6502047535" aria-label="Download Dragi on the App Store" data-copy-aria="appleLabel">
+              <svg class="store-icon apple-icon" aria-hidden="true"><use href="#i-apple"/></svg>
+              <span class="store-copy"><span class="store-caption" data-copy="appleCaption">Download on the</span><span class="store-name">App Store</span></span>
+              <span class="store-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a></div>
+            <div class="store-reveal"><a class="store-button" id="google-play" href="https://play.google.com/store/apps/details?id=ua.dragi.education" aria-label="Get Dragi on Google Play" data-copy-aria="googleLabel">
+              <svg class="store-icon play-icon" aria-hidden="true"><use href="#i-play"/></svg>
+              <span class="store-copy"><span class="store-caption" data-copy="googleCaption">Get it on</span><span class="store-name">Google Play</span></span>
+              <span class="store-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a></div>
+          </div>
+</section></div>
+<nav aria-label="Follow Kyro"></nav>
+</main>
+<footer class="site-footer"><span>© <span id="year">2026</span> Dragi</span><div class="footer-legal"><a href="https://dragi.app/privacy-policy">Privacy policy</a></div></footer>
+<script>
+const byId = id => document.getElementById(id);
+const curious = new URLSearchParams(location.search).get('utm_content')?.startsWith('kc-');
+if (curious) {
+  document.title = 'Kyro · Building Dragi';
+  byId('handle').textContent = '@kyrocurious';
+  document.querySelector('h1').textContent = 'Hey, I’m Kyro. I build Dragi.';
+  byId('bio').textContent = 'I explore why people do what they do. Right now I’m testing the language app my team and I are building by learning Spanish for a year.';
+  byId('actions').prepend(byId('download'));
+}
+const user = byId('handle').textContent.slice(1);
+for (const [label,base] of Object.entries({Instagram:'https://www.instagram.com/',Threads:'https://www.threads.com/@',X:'https://x.com/',TikTok:'https://www.tiktok.com/@'})) {
+  const a = document.createElement('a');
+  a.textContent = label;
+  a.href = base + user;
+  a.dataset.kyroSocial = label.toLowerCase();
+  document.querySelector('nav').append(a);
+}
+function metric(label,value) {
+  const el=document.createElement('div'), b=document.createElement('b'), s=document.createElement('small');
+  b.textContent=value; s.textContent=label; el.append(b,s); byId('metrics').append(el);
+}
+function show(data) {
+  const t = new Date(data.at);
+  if (!(Math.abs(Date.now()-t.getTime()) < 86400000)) return;
+  const levels=['A1.1','A1.2','A2.1','A2.2','B1.1','B1.2','B2.1','B2.2'];
+  if (Number.isSafeInteger(data.days) && data.days >= 0) {
+    metric('Current streak',data.days+'d');
+    const end = new Date(t.toLocaleDateString('sv-SE',{timeZone:'Europe/Vienna'})+'T12:00:00Z');
+    for(let i=27;i>=0;i--){
+      const tile=document.createElement('i'), offset=i-(data.todayActive?0:1);
+      const active=offset>=0 && offset<data.days;
+      tile.title=new Date(+end-i*86400000).toISOString().slice(0,10)+(active?' · Practice logged':' · Unconfirmed');
+      if(active) tile.className='yes';
+      byId('grid').append(tile);
+    }
+    byId('days').hidden=false;
+  }
+  if(Number.isSafeInteger(data.seconds) && data.seconds>=0) metric('Study time',Math.floor(data.seconds/3600)+'h '+Math.floor(data.seconds%3600/60)+'m');
+  if(levels.includes(data.course)){
+    metric('Current module',data.course);
+    for(const level of levels){
+      const el=document.createElement('span');
+      el.textContent=level;
+      if(level===data.course)el.className='current';
+      byId('route').append(el);
+    }
+    if(data.section && Number.isFinite(data.percent)){
+      const bar=document.createElement('progress');
+      bar.max=100;bar.value=data.percent;bar.setAttribute('aria-label','Section progress');
+      byId('lesson').textContent=data.section+' · '+data.percent+'%';
+      byId('lesson').append(bar);byId('lesson').hidden=false;
+    }
+  }
+  byId('stamp').textContent='Checked '+t.toLocaleString('en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
+  byId('stats').hidden=!byId('metrics').childElementCount;
+}
+fetch('https://raw.githubusercontent.com/dragi-app/dragi-linktree-social-media/kyro-public/stats.json',{credentials:'omit',cache:'no-store'})
+  .then(r=>r.ok?r.json():null).then(data=>{if(data) show(data)}).catch(()=>{});
+</script></body></html>
