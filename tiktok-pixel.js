@@ -2,11 +2,66 @@
 (() => {
   'use strict';
 
+  // Keep the native anchor action inside the user's tap in embedded browsers.
+  const helpCopy = {
+    en: ['Store didn’t open? Open this page in Safari or Chrome, or copy the store link.', 'Copy link', 'Copied'],
+    uk: ['Магазин не відкрився? Відкрий цю сторінку в Safari або Chrome чи скопіюй посилання на магазин.', 'Копіювати посилання', 'Скопійовано'],
+    es: ['¿No se abrió la tienda? Abre esta página en Safari o Chrome o copia el enlace de la tienda.', 'Copiar enlace', 'Copiado'],
+    de: ['Öffnet sich der Store nicht? Öffne diese Seite in Safari oder Chrome oder kopiere den Store-Link.', 'Link kopieren', 'Kopiert']
+  };
+  const help = document.createElement('div');
+  help.className = 'download-note';
+  help.hidden = true;
+  help.setAttribute('role', 'status');
+  const message = document.createElement('span');
+  const copyLink = document.createElement('button');
+  copyLink.type = 'button';
+  copyLink.style.cssText = 'background:transparent;color:inherit;text-decoration:underline;border:0;padding:10px;font:inherit;cursor:pointer';
+  const address = document.createElement('input');
+  address.readOnly = true;
+  address.hidden = true;
+  address.style.width = '100%';
+  help.append(message, copyLink, address);
+  const stores = document.querySelector('.store-links');
+  let selectedStore;
+  const labels = () => helpCopy[document.documentElement.lang] || helpCopy.en;
+  function resetHelp() {
+    help.hidden = true;
+    help.remove();
+    address.hidden = true;
+  }
+  window.addEventListener('pageshow', resetHelp);
+  document.getElementById('language')?.addEventListener('change', resetHelp);
+  copyLink.addEventListener('click', async () => {
+    const url = selectedStore.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (selectedStore.href === url) copyLink.textContent = labels()[2];
+    } catch {
+      address.value = url;
+      address.setAttribute('aria-label', labels()[1]);
+      address.hidden = false;
+      address.focus();
+      address.select();
+    }
+  });
+  for (const id of ['app-store', 'google-play']) {
+    const link = document.getElementById(id);
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      selectedStore = link;
+      message.textContent = labels()[0];
+      copyLink.textContent = labels()[1];
+      address.hidden = true;
+      stores.after(help);
+      help.hidden = false;
+    });
+  }
+
   const PIXEL_ID = 'DBVD6IBC77U7CBT6A5I0';
   if (!PIXEL_ID || location.hostname !== 'social.links.dragi.app') return;
 
   const CONSENT_KEY = 'dragi-social.tiktok-marketing';
-  const STORE_DELAY_MS = 300;
   const COPY = {
     en: {
       title: 'Marketing cookies',
@@ -52,7 +107,6 @@
   let consent = null;
   let pixelStarted = false;
   let pixelFailed = false;
-  let storeNavigationPending = false;
 
   function renderCopy() {
     const copy = COPY[document.documentElement.lang] || COPY.en;
@@ -140,22 +194,8 @@
     const link = document.getElementById(id);
     const handleClick = event => {
       if (event.defaultPrevented || consent !== 'granted' || pixelFailed) return;
-      const sameTab = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-      if (sameTab && storeNavigationPending) {
-        event.preventDefault();
-        return;
-      }
       try { window.ttq.track('Download', { content_name: name, content_type: 'product' }); }
       catch { return; }
-      if (!sameTab) return;
-
-      event.preventDefault();
-      storeNavigationPending = true;
-      const destination = link.href;
-      window.setTimeout(() => {
-        storeNavigationPending = false;
-        location.assign(destination);
-      }, STORE_DELAY_MS);
     };
     link.addEventListener('click', handleClick);
     link.addEventListener('auxclick', event => {
