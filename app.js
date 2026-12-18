@@ -110,7 +110,7 @@
   };
 
   const STORAGE_KEY = 'dragi-social.language';
-  const APP_STORE_PROVIDER_TOKEN = '';
+  const APP_STORE_PROVIDER_TOKEN = '127063365';
   const campaign = new URLSearchParams();
   const landingParams = new URLSearchParams(location.search);
   for (const name of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
@@ -140,10 +140,19 @@
     return 'en';
   }
 
+  function progressLinks() {
+    for (const link of document.querySelectorAll('a[href^="https://progress.dragi.app/"]')) {
+      const url = new URL(link.href);
+      for (const [key, value] of campaign) url.searchParams.set(key, value);
+      link.href = url.href;
+    }
+  }
+
   function renderStoreLinks(language) {
-    const apple = new URL('https://apps.apple.com/us/app/dragi-language-learning/id6502047535');
+    progressLinks();
+    const apple = new URL('https://apps.apple.com/app/apple-store/id6502047535');
     apple.searchParams.set('l', language);
-    const campaignToken = [...(campaign.get('utm_content') || '').trim()].slice(0, 40).join('').trimEnd();
+    const campaignToken = [...(campaign.get('utm_content') || '').trim()].slice(0, 30).join('').trimEnd();
     if (APP_STORE_PROVIDER_TOKEN && campaignToken) {
       apple.searchParams.set('pt', APP_STORE_PROVIDER_TOKEN);
       apple.searchParams.set('ct', campaignToken);
