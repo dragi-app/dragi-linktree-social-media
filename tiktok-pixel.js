@@ -2,6 +2,75 @@
 (() => {
   'use strict';
 
+  // TikTok on iOS may reject Apple navigation inside its web view.
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const fromTikTok = new URLSearchParams(location.search).get('utm_source') === 'tiktok';
+  const embedded = /TikTok|musical_ly|BytedanceWebview|trill|Aweme/i.test(ua)
+    || (fromTikTok && /AppleWebKit/i.test(ua) && !/Safari|CriOS|FxiOS|EdgiOS/i.test(ua));
+  if (ios && embedded) {
+    const apple = document.getElementById('app-store');
+    const words = {
+      uk: ['Як завантажити Dragi', 'Натисни ••• вгорі праворуч у TikTok.', 'Обери «Відкрити в браузері», а потім натисни App Store.', 'Або скопіюй посилання й встав його в Safari.', 'Скопіювати посилання App Store', 'Скопійовано! Встав у Safari', 'Затисни адресу та скопіюй її', 'Закрити'],
+      en: ['Get Dragi on iPhone', 'Tap ••• at the top right in TikTok.', 'Choose “Open in browser”, then tap App Store.', 'Or copy the link and paste it into Safari.', 'Copy App Store link', 'Copied! Paste in Safari', 'Press and hold the link to copy it', 'Close'],
+      es: ['Descarga Dragi', 'Pulsa ••• arriba a la derecha en TikTok.', 'Elige «Abrir en el navegador» y pulsa App Store.', 'O copia el enlace y pégalo en Safari.', 'Copiar enlace del App Store', 'Copiado. Pégalo en Safari', 'Mantén pulsado el enlace para copiarlo', 'Cerrar'],
+      de: ['Dragi herunterladen', 'Tippe in TikTok oben rechts auf •••.', 'Wähle „Im Browser öffnen“ und tippe dann auf App Store.', 'Oder kopiere den Link und füge ihn in Safari ein.', 'App Store-Link kopieren', 'Kopiert! In Safari einfügen', 'Zum Kopieren den Link gedrückt halten', 'Schließen']
+    };
+    const log = name => {
+      if (!window.dataLayer) return;
+      function tag() { window.dataLayer.push(arguments); }
+      tag('event', name, {store:'ios', page_language:document.documentElement.lang});
+    };
+    apple.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const t = words[document.documentElement.lang] || words.en;
+      const box = document.createElement('dialog');
+      if (!box.showModal) return;
+      box.style.cssText = 'background:#321762;color:white;border:1px solid #977bbd;border-radius:22px;width:min(92vw,410px);padding:24px;max-height:88vh;overflow:auto;text-align:left;line-height:1.45;font:500 16px/1.45 Manrope,sans-serif;box-shadow:0 0 0 150vmax #130525bd';
+      box.setAttribute('aria-label',t[0]);
+      const add = (kind, label, style) => {
+        const el = document.createElement(kind);
+        el.textContent = label;
+        el.style.cssText = style;
+        box.append(el);
+        return el;
+      };
+      add('div','•••  ↗','text-align:right;color:#ffd69e;font-size:26px;font-weight:800');
+      add('strong',t[0],'display:block;font-size:23px;margin-bottom:16px');
+      add('p','1. '+t[1],'margin:10px 0');
+      add('p','2. '+t[2],'margin:10px 0 18px');
+      add('p',t[3],'border-top:1px solid #ffffff44;padding-top:16px;margin:0 0 12px;color:#edddff;font-size:14px');
+      const btn = add('button',t[4],'background:#ffd293;color:#29143e;font:inherit;font-weight:800;border:0;border-radius:12px;width:100%;padding:14px 8px;cursor:pointer');
+      btn.setAttribute('aria-live','polite');
+      const field = add('input','','width:100%;font-size:16px;padding:8px;margin-top:8px;color:#271842;background:white');
+      field.hidden = field.readOnly = true;
+      field.setAttribute('aria-label',t[4]);
+      field.value = apple.href;
+      btn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(field.value);
+          btn.textContent = t[5];
+          log('store_link_copied');
+        } catch {
+          field.hidden = false;
+          field.focus();
+          field.select();
+          field.setSelectionRange(0,field.value.length);
+          btn.textContent = t[6];
+          log('store_link_manual_copy');
+        }
+      };
+      const close = add('button',t[7],'display:block;background:transparent;color:white;font:inherit;border:0;padding:14px 16px 4px;margin:auto;cursor:pointer');
+      close.onclick = () => box.close();
+      box.onclose = () => box.remove();
+      document.body.append(box);
+      box.showModal();
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      log('tiktok_store_help');
+    }, true);
+  }
+
   // Keep the native anchor action inside the user's tap in embedded browsers.
   const helpCopy = {
     en: ['Store didn’t open? Open this page in Safari or Chrome, or copy the store link.', 'Copy link', 'Copied'],
